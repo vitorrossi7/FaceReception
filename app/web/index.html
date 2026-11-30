@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FaceReception</title>
+  <link rel="stylesheet" href="/assets/reception.css">
+  <script type="module" src="/assets/reception.mjs"></script>
+</head>
+<body data-mode="login">
+  <a class="skip-link" href="#screen">Ir para o conteúdo</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="FaceReception — início">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Face<strong>Reception</strong></span>
+      </a>
+      <div class="sidebar-intro">
+        <p class="sidebar-kicker">Gestão de visitantes</p>
+        <p class="sidebar-headline">Recepção segura, rápida e rastreável.</p>
+        <ul class="sidebar-points">
+          <li>Agendamento e controle de acesso</li>
+          <li>Check-in por código ou reconhecimento facial</li>
+          <li>Histórico e auditoria completos</li>
+        </ul>
+      </div>
+      <nav id="navigation" aria-label="Áreas do sistema"></nav>
+    </aside>
+    <div class="content">
+      <header class="topbar">
+        <a class="brand brand-compact" href="/" aria-label="FaceReception — início">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Face<strong>Reception</strong></span>
+        </a>
+        <time id="today" class="today"></time>
+        <div class="topbar-actions">
+          <a id="alternate" class="topbar-link" href="/totem">Totem de visitantes</a>
+          <div id="user-chip" class="user-chip" hidden></div>
+        </div>
+      </header>
+      <main>
+        <p id="feedback" role="status" class="notice" hidden></p>
+        <section id="screen" aria-labelledby="title"></section>
+      </main>
+      <footer class="page-foot">FaceReception · Controle de acesso de visitantes</footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rosto — Reconhecimento facial</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a href="/" class="brand"><span>◎</span> rosto<span class="dot">.</span></a><span class="local">● Processamento local</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">RECONHECIMENTO FACIAL</p><h1>Um rosto.<br>Um nome.</h1><p>Cadastre e reconheça pessoas em poucos passos.<br>Somente o nome e as imagens do rosto.</p></section>
+    <div id="notice" class="notice" role="status" aria-live="polite">Carregando o sistema…</div>
+    <div class="layout">
+      <section class="panel capture">
+        <div class="panel-heading"><h2>Área de reconhecimento</h2><span class="tag">CÂMERA OU IMAGEM</span></div>
+        <div id="viewport" class="viewport"><video id="video" autoplay playsinline muted hidden></video><img id="preview" alt="Imagem selecionada para análise" hidden><div id="placeholder"><span class="face-icon">◎</span><strong>Vamos conhecer você?</strong><p>Ative sua câmera ou selecione uma foto.</p></div><div id="camera-guide" class="camera-guide" aria-hidden="true" hidden></div></div>
+        <div class="actions"><button id="camera" class="secondary" disabled>Ativar câmera</button><label class="button secondary" for="file">Selecionar imagem</label><input id="file" type="file" accept="image/jpeg,image/png,image/webp" disabled></div>
+        <div class="source-line"><span id="source">Nenhuma imagem selecionada</span><button id="stop" class="text-button" hidden>Desligar câmera</button></div>
+        <p id="camera-hint" class="muted" hidden></p>
+        <button id="recognize" class="primary wide" disabled>Reconhecer rosto <span>→</span></button>
+        <div id="result" class="result" aria-live="polite" hidden><p id="result-text"></p><button id="new-person" class="secondary" hidden>Cadastrar este rosto</button></div>
+      </section>
+      <div class="sidebar">
+        <section class="panel"><p class="eyebrow">NOVO CADASTRO</p><h2 id="register-heading">Como você se chama?</h2><p class="muted">Informe o nome e adicione 3 fotos, uma de cada vez. Use boa iluminação e varie levemente a posição.</p>
+          <form id="register"><label for="name">Nome</label><input id="name" type="text" maxlength="80" autocomplete="off" placeholder="Digite o nome" required><div id="samples" class="samples" aria-live="polite">0 de 3 imagens adicionadas</div><p id="sample-hint" class="muted"></p><div id="thumbnails" class="thumbnails"></div><button type="button" id="add" class="secondary wide" disabled>Adicionar imagem atual</button><button id="save" class="primary wide" disabled>Salvar cadastro</button><button id="cancel" type="button" class="text-button">Limpar cadastro em andamento</button></form>
+        </section>
+        <section class="panel"><div class="panel-heading"><h2>Pessoas cadastradas</h2><span id="count" class="count">0</span></div><label for="people-search">Buscar por nome</label><input id="people-search" type="text" placeholder="Filtrar cadastros"><ul id="people"></ul><p id="empty" class="muted">Seus cadastros aparecerão aqui.</p></section>
+      </div>
+    </div>
+    <footer><strong>Seus dados ficam neste navegador.</strong> As imagens e os dados faciais não são enviados a um servidor. Você pode excluir cada cadastro a qualquer momento.</footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body></html>
